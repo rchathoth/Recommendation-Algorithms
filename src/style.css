@@ -271,3 +271,72 @@ footer a:last-child:not(.brand) { color: var(--muted); font-size: .88rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* A field guide to the geometry of movie taste. */
+:root {
+  --page: #191b1f;
+  --panel: #202329;
+  --border: #393e47;
+  --muted: #b5bbc6;
+  --accent: #e5e8ed;
+  --ink: #eef0f3;
+}
+body { background: var(--page); }
+.topbar { background: rgba(25, 27, 31, .97); }
+.topbar-inner { min-height: 76px; }
+.brand { font-size: 1.3rem; }
+.brand svg { color: var(--accent); }
+.topbar nav a { font-size: .83rem; }
+.progress-track { background: #343942; }
+.hero { min-height: 610px; gap: clamp(40px, 7vw, 100px); padding-top: 58px; padding-bottom: 72px; }
+.eyebrow { font-family: 'DM Sans Variable', sans-serif; font-size: .82rem; letter-spacing: .01em; text-transform: none; }
+.eyebrow > span { width: 34px; height: 2px; }
+.hero h1 { font-size: clamp(3.8rem, 6.2vw, 6rem); letter-spacing: -.045em; line-height: .98; }
+.hero h1 em { color: inherit; }
+.hero-copy p { max-width: 28rem; margin-top: 30px; }
+.primary { border-radius: 3px; color: #191b1f; }
+.hero-action { margin-top: 7px; padding: .85rem 1.15rem; }
+.hero-figure { background: #202329; border: 1px solid #4a505a; padding: 20px 24px 18px; position: relative; }
+.hero-figure::before, .hero-figure::after { content: ''; position: absolute; width: 18px; height: 18px; border-color: var(--accent); border-style: solid; pointer-events: none; }
+.hero-figure::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hero-figure::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.figure-heading { display: flex; justify-content: space-between; gap: 12px; color: #d2d7df; font-size: .78rem; }
+.figure-heading span:first-child { color: var(--accent); font-weight: 700; }
+.hero-plot { max-height: 390px; }
+.hero-figure figcaption { margin: 0; padding-top: 14px; font-family: 'DM Sans Variable', sans-serif; letter-spacing: 0; font-size: .78rem; }
+.hero-figure figcaption span:first-child { color: #eef0f3; font-weight: 650; }
+.hero-figure figcaption span:last-child { font: inherit; }
+.lesson-section { padding: 64px 0 76px; }
+.chapter-head { display: grid; grid-template-columns: minmax(120px, .35fr) 1fr; column-gap: 28px; margin-bottom: 34px; }
+.chapter-label { grid-row: 1 / span 2; align-self: start; text-transform: none; letter-spacing: 0; font-family: 'DM Sans Variable', sans-serif; font-size: .86rem; color: var(--muted); }
+.chapter-label span { color: var(--accent); border-color: #59606b; background: transparent; border-radius: 50%; padding: 9px; }
+.chapter-head h2, .chapter-head p { grid-column: 2; }
+.chapter-head p { max-width: 46rem; font-size: 1.04rem; line-height: 1.7; }
+.chapter-enter { animation: none; }
+.movie-card { background: #202329; border-radius: 3px; }
+.movie-art { height: 115px; }
+.movie-body { padding: 16px; }
+.panel { border-radius: 3px; }
+.preference-panel { border-top: 3px solid var(--accent); }
+.readout > span:first-child { font-family: 'DM Sans Variable', sans-serif; text-transform: none; letter-spacing: 0; }
+.exercise { border-top-color: #59606b; }
+button { border-radius: 3px; background: #262a31; }
+button:hover:not(:disabled), button[aria-pressed="true"] { background: #30353e; }
+.plot-viewport { background: #1c2026; }
+footer { background: #15171a; }
+@media (max-width: 790px) {
+  .topbar-inner { min-height: 0; }
+  .hero { min-height: 0; gap: 22px; padding-top: 45px; padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(3rem, 6.2vw, 4.4rem); }
+  .chapter-head { grid-template-columns: 110px 1fr; gap: 0 18px; }
+}
+@media (max-width: 600px) {
+  .hero { gap: 32px; }
+  .hero h1 { font-size: clamp(3.35rem, 11vw, 4.5rem); }
+  .hero-figure { padding: 16px; }
+  .hero-plot { max-height: 300px; }
+  .chapter-head { display: block; }
+  .chapter-label { margin-bottom: 20px; }
+  .lesson-section { padding: 48px 0 55px; }
+  .movie-art { height: 100%; }
+}

@@ -99,12 +99,12 @@ export function layout() {
   <main id="top">
     <div class="hero shell">
       <div class="hero-copy">
-        <div class="eyebrow"><span></span> AN INTERACTIVE MATH EXPLAINER</div>
-        <h1>The geometry of<br><em>good taste.</em></h1>
-        <p>How does a computer know what movie you might enjoy? Follow a few numbers into 3D space and build a recommendation engine with your own movie preferences.</p>
+        <div class="eyebrow"><span></span> An interactive field guide to recommendations</div>
+        <h1>What makes a<br>movie <em>your</em> movie?</h1>
+        <p>A little geometry can turn your taste into your next favorite film. Explore the math behind recommendations, one vector at a time.</p>
         <a class="primary hero-action" href="#preferences">Start the lesson ${arrowIcon}</a>
       </div>
-      <figure class="hero-figure">${heroGraphic()}<figcaption><span>THE GEOMETRY OF A MATCH</span><span>↳ A smaller angle means a closer match.</span></figcaption></figure>
+      <figure class="hero-figure"><div class="figure-heading"><span>Figure 1</span><span>Finding a match in space</span></div>${heroGraphic()}<figcaption><span>Two tastes, one shared space</span><span>A smaller angle means a closer match.</span></figcaption></figure>
     </div>
     <div class="shell lesson">
       ${chapter(0, `
@@ -117,7 +117,7 @@ export function layout() {
           <div class="panel preference-panel">
             <h3>Your movie taste</h3><p class="muted">Move the sliders to describe what you enjoy.</p>
             <div class="sliders" id="prefs-intro">${sliders('intro')}</div>
-            <div class="readout"><span>YOUR PREFERENCES</span><div data-preferences></div></div>
+            <div class="readout"><span>Your preferences</span><div data-preferences></div></div>
           </div>
         </div>
         <div class="exercise" id="highest"><h3>Which characteristic has your highest score?</h3><div class="choice-row">${features.map(({ name,color },i) => `<button type="button" data-choice="${i}" style="--tone:${color}">${name}</button>`).join('')}</div><p class="feedback" role="status"></p></div>
@@ -127,9 +127,9 @@ export function layout() {
           <div class="panel plot" id="coordinate-plot"></div>
           <div class="panel build-panel">
             <h3>Build a vector</h3><p class="muted">Match Movie B, <strong>Room for Trouble</strong>. As you move each slider, watch the arrow you build change direction.</p>
-            <div class="readout compact"><span>TARGET</span>${tuple(movies[1].vector)}</div>
+            <div class="readout compact"><span>Target</span>${tuple(movies[1].vector)}</div>
             <div class="sliders" id="build-sliders">${sliders('build')}</div>
-            <div class="readout compact"><span>YOUR BUILD</span><div id="build-coordinates"></div></div>
+            <div class="readout compact"><span>Your build</span><div id="build-coordinates"></div></div>
             <p class="feedback" id="build-feedback" role="status"></p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export function layout() {
             <h3>Try lining them up</h3><p class="muted">We’ve flattened the view to make the angle easier to see. Move the movie arrow until the similarity reaches its maximum.</p>
             <label class="slider-row angle-slider" for="angle"><span>Angle</span><output for="angle" id="angle-value" aria-hidden="true"></output><input id="angle" type="range" min="0" max="90" step="1" value="45"></label>
             <label class="slider-row angle-slider length-slider" for="length"><span>Movie arrow length</span><output for="length" id="length-value" aria-hidden="true"></output><input id="length" type="range" min="45" max="100" value="85"></label>
-            <div class="readout compact"><span>COSINE SIMILARITY</span><strong id="cosine-value"></strong></div>
+            <div class="readout compact"><span>Cosine similarity</span><strong id="cosine-value"></strong></div>
             <meter id="similarity-meter" min="0" max="1" value="0" aria-label="Cosine similarity"></meter>
             <p class="feedback" id="angle-feedback" role="status"></p>
           </div>
@@ -162,7 +162,7 @@ export function layout() {
         <div class="section-row ranking-grid">
           <div class="ranking-side">
             <div class="panel plot" id="ranking-plot"></div>
-            <div class="panel ranking-inputs"><h3>Your movie taste</h3><div class="sliders" id="prefs-ranking">${sliders('ranking')}</div><div class="readout compact"><span>USER VECTOR</span><div data-preferences></div></div></div>
+            <div class="panel ranking-inputs"><h3>Your movie taste</h3><div class="sliders" id="prefs-ranking">${sliders('ranking')}</div><div class="readout compact"><span>Your vector</span><div data-preferences></div></div></div>
           </div>
           <div class="panel rank-panel">
             <div id="prediction">
