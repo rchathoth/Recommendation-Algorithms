@@ -6,7 +6,6 @@ export const chapters = [
   ['angles', 'Angles', 'Closer directions, closer tastes.'],
   ['dot-product', 'Dot product', 'Do the math behind the match.'],
   ['recommendations', 'Recommendations', 'Find your next movie.'],
-  ['beyond', 'Beyond 3D', 'The same idea, on a bigger scale.'],
 ] as const;
 
 export const tuple = (values: readonly number[], decimal = true) =>
@@ -92,7 +91,7 @@ export function layout() {
     <div class="shell topbar-inner">
       <a href="#top" class="brand">${logo}<span>The Similarity Lab</span></a>
       <nav aria-label="Lesson chapters">${chapters.map(([id, label],i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${label}</a>`).join('')}</nav>
-      <div class="progress-count" aria-label="Current chapter"><span>01</span> / 06</div>
+      <div class="progress-count" aria-label="Current chapter"><span>01</span> / 05</div>
     </div>
     <div class="progress-track" role="progressbar" aria-label="Lesson scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
   </header>
@@ -184,16 +183,7 @@ export function layout() {
           </div>
         </div>
       `, 'A content-based recommender compares what you like with what each movie contains. It repeats the cosine calculation for every movie, then puts the highest similarities and smallest angles first.')}
-      ${chapter(5, `
-        <div class="panel dimension-panel">
-          <div class="dimension-head"><div><h3>More features, same math</h3><p class="muted" id="dimension-note"></p></div><div class="choice-row" id="dimensions" aria-label="Number of features"><button data-dim="3">3</button><button data-dim="24">24</button><button data-dim="100">100</button></div></div>
-          <div class="feature-vector" id="feature-vector" aria-label="Illustration of a feature vector"></div>
-        </div>
-        <ol class="pipeline" aria-label="Recommendation process"><li>User preferences</li><li>Numerical representation</li><li>Vector similarity</li><li>Ranking</li><li>Personalized recommendations</li></ol>
-        <div class="panel final-quiz"><h3>Check your understanding</h3><div id="final-questions"></div><p class="feedback" id="completion" role="status"></p></div>
-        <div class="final-results" id="final-results" hidden><h3>Your personal watchlist</h3><div id="watchlist"></div></div>
-      `, 'Real systems can use hundreds or thousands of features. Some learn those numbers from patterns in viewing history, clicks, or ratings. Computers can still multiply, add, and compare the resulting vectors. Services like Netflix and Spotify can use a mix of techniques. Cosine similarity is one option.')}
-    </div>
+      
   </main>
   <footer><div class="shell"><a class="brand" href="#top">${logo}<span>The Similarity Lab</span></a><a href="#top">Back to top</a></div></footer>`;
 }
